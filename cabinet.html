@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Личный кабинет | Polyglot Pro</title>
+    <!-- Bootstrap 5.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Иконки Bootstrap -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <!-- Наши стили -->
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="https://img.icons8.com/color/48/language-skill.png">
+</head>
+<body>
+    <!-- Область для уведомлений -->
+    <div id="notification-area" class="container mt-3" style="position: fixed; top: 20px; right: 20px; z-index: 1050; width: auto; max-width: 400px;">
+        <!-- Уведомления будут вставляться сюда динамически -->
+    </div>
+
+    <!-- Шапка сайта для личного кабинета -->
+    <header class="bg-primary text-white py-3 shadow">
+        <nav class="container navbar navbar-expand-lg navbar-dark">
+            <div class="container-fluid">
+                <a class="navbar-brand d-flex align-items-center" href="index.html">
+                    <img src="https://img.icons8.com/color/48/language-skill.png" alt="Логотип" width="40" height="40" class="me-2">
+                    <span class="fw-bold">Polyglot Pro</span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavCabinet">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNavCabinet">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html">Главная</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="cabinet.html">Личный кабинет</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container py-5">
+        <!-- Заголовок личного кабинета -->
+        <div class="text-center mb-5">
+            <h1 class="display-5">Добро пожаловать в личный кабинет!</h1>
+            <p class="lead">Здесь вы можете управлять своими заявками на курсы и занятия с репетиторами.</p>
+        </div>
+
+        <!-- Секция: Мои заявки -->
+        <section class="mb-5">
+            <div class="container">
+                <h2 class="mb-4">Мои заявки</h2>
+                
+                <!-- Таблица заявок -->
+                <div class="table-responsive">
+                    <table class="table table-hover table-striped align-middle" id="orders-table">
+                        <thead class="table-dark">
+                            <tr>
+                                <th scope="col">#</th>
+                                <th scope="col">Тип</th>
+                                <th scope="col">Название</th>
+                                <th scope="col">Дата занятия</th>
+                                <th scope="col">Время</th>
+                                <th scope="col">Стоимость</th>
+                                <th scope="col">Статус</th>
+                                <th scope="col">Действия</th>
+                            </tr>
+                        </thead>
+                        <tbody id="orders-table-body">
+                            <!-- Заявки будут загружаться динамически -->
+                            <tr>
+                                <td colspan="8" class="text-center py-4">
+                                    <div class="spinner-border text-primary" role="status">
+                                        <span class="visually-hidden">Загрузка...</span>
+                                    </div>
+                                    <p class="mt-2">Загрузка ваших заявок...</p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Пагинация для заявок -->
+                <nav id="orders-pagination" aria-label="Навигация по страницам заявок" class="d-none">
+                    <ul class="pagination justify-content-center">
+                        <li class="page-item disabled">
+                            <a class="page-link" href="#" tabindex="-1">Предыдущая</a>
+                        </li>
+                        <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                        <li class="page-item"><a class="page-link" href="#">2</a></li>
+                        <li class="page-item"><a class="page-link" href="#">3</a></li>
+                        <li class="page-item">
+                            <a class="page-link" href="#">Следующая</a>
+                        </li>
+                    </ul>
+                </nav>
+
+                <!-- Сообщение при отсутствии заявок -->
+                <div id="no-orders-message" class="text-center d-none">
+                    <div class="card border-info">
+                        <div class="card-body">
+                            <h5 class="card-title">У вас пока нет заявок</h5>
+                            <p class="card-text">Запишитесь на курс или выберите репетитора, чтобы начать обучение!</p>
+                            <a href="index.html" class="btn btn-primary">Перейти к курсам</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Секция: Информация о пользователе -->
+        <section class="mb-5">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header bg-light">
+                                <h5 class="mb-0">Мой профиль</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row mb-3">
+                                    <div class="col-4 fw-bold">Имя:</div>
+                                    <div class="col-8" id="user-name">Загрузка...</div>
+                                </div>
+                                <div class="row mb-3">
+                                    <div class="col-4 fw-bold">Email:</div>
+                                    <div class="col-8" id="user-email">Загрузка...</div>
+                                </div>
+                                <div class="row mb-3">
+                                    <div class="col-4 fw-bold">Телефон:</div>
+                                    <div class="col-8" id="user-phone">Загрузка...</div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-4 fw-bold">Дата регистрации:</div>
+                                    <div class="col-8" id="user-reg-date">Загрузка...</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header bg-light">
+                                <h5 class="mb-0">Статистика обучения</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row mb-3">
+                                    <div class="col-8 fw-bold">Всего заявок:</div>
+                                    <div class="col-4 text-end" id="total-orders">0</div>
+                                </div>
+                                <div class="row mb-3">
+                                    <div class="col-8 fw-bold">Активные курсы:</div>
+                                    <div class="col-4 text-end" id="active-courses">0</div>
+                                </div>
+                                <div class="row mb-3">
+                                    <div class="col-8 fw-bold">Завершенные:</div>
+                                    <div class="col-4 text-end" id="completed-courses">0</div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-8 fw-bold">Пройдено часов:</div>
+                                    <div class="col-4 text-end" id="total-hours">0</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Подвал -->
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>Языковая школа "Polyglot Pro"</h5>
+                    <p>Качественное обучение иностранным языкам для всех уровней. Современные методики, опытные преподаватели.</p>
+                    <p><i class="bi bi-geo-alt"></i> Москва, ул. Панфилова, д. 10</p>
+                    <p><i class="bi bi-envelope"></i> info@polyglot-pro.ru</p>
+                    <p><i class="bi bi-phone"></i> +7 (495) 123-45-67</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <h5>Мы в социальных сетях</h5>
+                    <a href="#" class="text-white me-3 fs-4"><i class="bi bi-facebook"></i></a>
+                    <a href="#" class="text-white me-3 fs-4"><i class="bi bi-vk"></i></a>
+                    <a href="#" class="text-white me-3 fs-4"><i class="bi bi-telegram"></i></a>
+                    <a href="#" class="text-white fs-4"><i class="bi bi-instagram"></i></a>
+                    <hr class="d-md-none">
+                    <p class="mt-3">&copy; 2025 Polyglot Pro. Все права защищены.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Модальное окно: Подробная информация о заявке -->
+    <div class="modal fade" id="orderDetailsModal" tabindex="-1" aria-labelledby="orderDetailsModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-info text-white">
+                    <h5 class="modal-title" id="orderDetailsModalLabel">Подробная информация о заявке</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+                </div>
+                <div class="modal-body" id="order-details-content">
+                    <!-- Контент будет загружаться динамически -->
+                    <div class="text-center py-4">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Загрузка...</span>
+                        </div>
+                        <p class="mt-2">Загрузка информации...</p>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Закрыть</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно: Редактирование заявки -->
+    <div class="modal fade" id="editOrderModal" tabindex="-1" aria-labelledby="editOrderModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-warning text-dark">
+                    <h5 class="modal-title" id="editOrderModalLabel">Редактирование заявки</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+                </div>
+                <form id="edit-order-form">
+                    <div class="modal-body">
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="edit-order-date" class="form-label">Дата занятия *</label>
+                                <input type="date" class="form-control" id="edit-order-date" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="edit-order-time" class="form-label">Время занятия *</label>
+                                <select class="form-select" id="edit-order-time" required>
+                                    <option value="">Выберите время</option>
+                                    <option value="09:00">09:00</option>
+                                    <option value="10:00">10:00</option>
+                                    <option value="11:00">11:00</option>
+                                    <option value="12:00">12:00</option>
+                                    <option value="13:00">13:00</option>
+                                    <option value="14:00">14:00</option>
+                                    <option value="15:00">15:00</option>
+                                    <option value="16:00">16:00</option>
+                                    <option value="17:00">17:00</option>
+                                    <option value="18:00">18:00</option>
+                                    <option value="19:00">19:00</option>
+                                    <option value="20:00">20:00</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="edit-order-duration" class="form-label">Продолжительность (часы) *</label>
+                                <input type="number" class="form-control" id="edit-order-duration" 
+                                       min="1" max="40" value="1" required>
+                                <div class="form-text">От 1 до 40 часов</div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="edit-order-persons" class="form-label">Количество студентов *</label>
+                                <input type="number" class="form-control" id="edit-order-persons" 
+                                       min="1" max="20" value="1" required>
+                                <div class="form-text">От 1 до 20 человек</div>
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-12">
+                                <label class="form-label">Дополнительные опции</label>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-check mb-2">
+                                            <input class="form-check-input" type="checkbox" id="edit-option-supplementary">
+                                            <label class="form-check-label" for="edit-option-supplementary">
+                                                Дополнительные учебные материалы
+                                            </label>
+                                        </div>
+                                        <div class="form-check mb-2">
+                                            <input class="form-check-input" type="checkbox" id="edit-option-personalized">
+                                            <label class="form-check-label" for="edit-option-personalized">
+                                                Индивидуальные занятия
+                                            </label>
+                                        </div>
+                                        <div class="form-check mb-2">
+                                            <input class="form-check-input" type="checkbox" id="edit-option-excursions">
+                                            <label class="form-check-label" for="edit-option-excursions">
+                                                Культурные экскурсии
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-check mb-2">
+                                            <input class="form-check-input" type="checkbox" id="edit-option-assessment">
+                                            <label class="form-check-label" for="edit-option-assessment">
+                                                Оценка уровня языка
+                                            </label>
+                                        </div>
+                                        <div class="form-check mb-2">
+                                            <input class="form-check-input" type="checkbox" id="edit-option-interactive">
+                                            <label class="form-check-label" for="edit-option-interactive">
+                                                Интерактивная платформа
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="alert alert-info">
+                            <small>
+                                <i class="bi bi-info-circle"></i> 
+                                Примечание: некоторые поля (тип заявки, базовая стоимость, автоматические скидки) 
+                                не могут быть изменены после создания.
+                            </small>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button>
+                        <button type="submit" class="btn btn-primary">Сохранить изменения</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно: Подтверждение удаления -->
+    <div class="modal fade" id="deleteConfirmModal" tabindex="-1" aria-labelledby="deleteConfirmModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-danger text-white">
+                    <h5 class="modal-title" id="deleteConfirmModalLabel">Подтверждение удаления</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Вы уверены, что хотите удалить эту заявку?</p>
+                    <p class="text-muted small">Это действие нельзя отменить.</p>
+                    <input type="hidden" id="delete-order-id">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Нет, отмена</button>
+                    <button type="button" class="btn btn-danger" id="confirm-delete-btn">Да, удалить</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Подключаем Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Наши скрипты -->
+    <script src="js/main.js"></script>
+    <script src="js/cabinet.js"></script>
+</body>
+</html>

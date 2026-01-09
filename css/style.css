@@ -1,0 +1,283 @@
+/* css/style.css */
+/* Основные стили */
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    padding-top: 0;
+}
+
+/* Стили для jumbotron */
+.jumbotron {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+}
+
+/* Убираем отступы у списка в секции "О нас" */
+#about-section ul {
+    padding-left: 1.2rem;
+}
+#about-section li {
+    margin-bottom: 0.5rem;
+}
+
+/* Стили для карточек */
+.card {
+    transition: transform 0.3s;
+    border: 1px solid rgba(0,0,0,0.125);
+}
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+/* Стили для таблицы репетиторов */
+#tutors-table th {
+    font-weight: 600;
+}
+#tutors-table img.avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #dee2e6;
+}
+
+/* Стили для выделенной строки */
+.table-hover tbody tr.selected {
+    background-color: #d1ecf1;
+    border-left: 4px solid #0dcaf0;
+}
+
+/* Отступы для секций */
+section {
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+}
+
+/* Стили для модальных окон */
+.modal-header {
+    border-bottom: 2px solid rgba(0,0,0,0.1);
+}
+.modal-footer {
+    border-top: 1px solid rgba(0,0,0,0.1);
+}
+
+/* Стили для форм */
+.form-control:read-only {
+    background-color: #f8f9fa;
+    cursor: not-allowed;
+}
+
+/* Адаптивные отступы */
+@media (max-width: 768px) {
+    section {
+        padding-top: 2rem;
+        padding-bottom: 2rem;
+    }
+    .display-4 {
+        font-size: 2.5rem;
+    }
+}
+
+/* Стили для стоимости в модальном окне */
+#total-cost {
+    font-weight: 700;
+}
+
+/* Стили для пагинации */
+.pagination .page-item.active .page-link {
+    background-color: #0d6efd;
+    border-color: #0d6efd;
+}
+
+/* Стили для уведомлений */
+.alert-auto-hide {
+    animation: fadeOut 5s forwards;
+}
+
+/* Дополнения к css/style.css */
+
+/* Стили для формы репетитора */
+#enrollTutorModal .modal-header {
+    background: linear-gradient(135deg, #ffc107 0%, #ff9800 100%);
+}
+
+/* Стили для стоимости репетитора */
+#tutor-total-cost {
+    color: #ff9800;
+    font-weight: 700;
+}
+
+/* Стили для выбранного репетитора в таблице */
+#tutors-table-body tr.selected td {
+    background-color: #fff3cd !important;
+    border-color: #ffeaa7;
+}
+
+#tutors-table-body tr.selected:hover td {
+    background-color: #ffeaa7 !important;
+}
+
+/* Стили для модального окна поиска репетиторов */
+#requestTutorModal .table-hover tbody tr:hover {
+    cursor: pointer;
+}
+
+#requestTutorModal .table-hover tbody tr.table-primary {
+    background-color: #cfe2ff;
+}
+
+/* Стили для таблицы заявок */
+#orders-table {
+    font-size: 0.9rem;
+}
+
+#orders-table th {
+    font-weight: 600;
+    background-color: #f8f9fa;
+}
+
+#orders-table .btn-group {
+    white-space: nowrap;
+}
+
+#orders-table .btn-group .btn {
+    padding: 0.25rem 0.5rem;
+}
+
+/* Стили для статистики */
+.card-header.bg-light {
+    background-color: #f8f9fa !important;
+    border-bottom: 1px solid #dee2e6;
+}
+
+/* Стили для модальных окон личного кабинета */
+#orderDetailsModal .modal-body table {
+    margin-bottom: 0;
+}
+
+#orderDetailsModal .modal-body table th {
+    width: 40%;
+    font-weight: 500;
+}
+
+/* Стили для формы редактирования */
+#editOrderModal .form-check-label {
+    font-size: 0.9rem;
+}
+
+/* Стили для состояния заявок */
+.badge.bg-success { background-color: #198754 !important; }
+.badge.bg-warning { background-color: #ffc107 !important; color: #000 !important; }
+.badge.bg-info { background-color: #0dcaf0 !important; }
+.badge.bg-secondary { background-color: #6c757d !important; }
+
+/* Стили для карты */
+#map {
+    border-radius: 0.375rem;
+}
+
+/* Легенда карты */
+.map-legend {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 2px solid white;
+}
+
+.map-legend.library {
+    background-color: #4CAF50; /* Зеленый для библиотек */
+}
+
+.map-legend.language_club {
+    background-color: #2196F3; /* Синий для клубов */
+}
+
+.map-legend.cafe {
+    background-color: #FF9800; /* Оранжевый для кафе */
+}
+
+.map-legend.school {
+    background-color: #9C27B0; /* Фиолетовый для школ */
+}
+
+.map-legend.cultural {
+    background-color: #F44336; /* Красный для культурных центров */
+}
+
+/* Баллуны на карте */
+.ymaps-balloon {
+    border-radius: 8px;
+}
+
+.ymaps-balloon__content {
+    padding: 15px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.ymaps-balloon__close-button {
+    opacity: 0.7;
+}
+
+.ymaps-balloon__close-button:hover {
+    opacity: 1;
+}
+
+/* Адаптивность карты */
+@media (max-width: 768px) {
+    #map {
+        height: 300px !important;
+    }
+    
+    .map-legend {
+        width: 12px;
+        height: 12px;
+    }
+}
+
+/* Адаптивность для личного кабинета */
+@media (max-width: 768px) {
+    #orders-table {
+        font-size: 0.8rem;
+    }
+    
+    #orders-table .btn-group .btn {
+        padding: 0.15rem 0.3rem;
+        font-size: 0.75rem;
+    }
+    
+    .modal-body .row {
+        margin-bottom: 0.5rem;
+    }
+}
+
+/* Стили для пустого состояния */
+#no-orders-message .card {
+    border: 2px dashed #dee2e6;
+    background-color: #f8f9fa;
+}
+
+#no-orders-message .card-body {
+    padding: 2rem;
+}
+
+/* Адаптивные стили для форм */
+@media (max-width: 768px) {
+    .modal-lg {
+        margin: 0.5rem;
+    }
+    
+    .modal-body .row {
+        margin-bottom: 0.5rem;
+    }
+    
+    .form-check {
+        margin-bottom: 0.25rem;
+    }
+}
+
+@keyframes fadeOut {
+    0% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { opacity: 0; display: none; }
+}
+
